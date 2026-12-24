@@ -1,0 +1,18 @@
+name: Validate Linux Practice Test Task 7
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify structure and Bash scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n scripts/*.sh
+          bash scripts/verify-repository.sh
